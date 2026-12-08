@@ -1,3 +1,4 @@
+document.querySelectorAll('[data-since]').forEach(function(e){e.textContent=new Date().getFullYear()-Number(e.dataset.since)});
 (function(){var c=document.querySelector('.carousel');if(!c)return;
 var s=c.querySelectorAll('.slide'),d=c.querySelector('.dots'),i=0,t;
 s.forEach(function(_,n){var b=document.createElement('button');b.setAttribute('aria-label','Photo '+(n+1));b.onclick=function(){go(n);reset()};d.appendChild(b)});
