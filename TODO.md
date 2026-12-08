@@ -1,31 +1,15 @@
 # Tâches d’amélioration restantes — Site A.A.V.A Barjols
 
 Ce document recense les améliorations identifiées lors de l’audit initial qui **restent à implémenter**.
-Les corrections de contenu/orthographe (section 2), le nouveau logo détouré (`images/logo-car.webp`, `images/logo-emblem.webp`, `images/logo-emblem-dark.webp`), les favicons (`images/favicon.png`, `images/apple-touch-icon.png`) et la palette de couleurs contrastée WCAG AA dans `style.css` ont déjà été réalisés.
+Les corrections de contenu/orthographe (section 2), le nouveau logo détouré (`images/logo-car.webp`, `images/logo-emblem.webp`, `images/logo-emblem-dark.webp`), les favicons (`images/favicon.png`, `images/apple-touch-icon.png`), la palette de couleurs contrastée WCAG AA dans `style.css`, ainsi que le **chantier 1 (Carrousel de la page d’accueil)** ont déjà été réalisés.
 
 ---
 
-## 1. Carrousel de la page d’accueil (`index.html`, `style.css`, `script.js`)
+## ~~1. Carrousel de la page d’accueil (`index.html`, `style.css`, `script.js`)~~ — ✅ Terminé
 
-### 1.1 Remplacer les panoramas par des photos au bon ratio
-- **Problème** : Les 3 images `images/panorama-1.jpg`, `images/panorama-2.jpg` et `images/panorama-3.jpg` mesurent `1800×396 px` (ratio `4.55:1`). Dans `.slide img` (`height: clamp(300px, 62vh, 640px); object-fit: cover;` dans `style.css`), elles sont agrandies verticalement (rendu flou) et recadrées de 50 à 70 % en largeur, tout en répétant la même légende 3 fois.
-- **Action** :
-  - Retirer ces 3 panoramas du carrousel de `index.html` (les conserver uniquement dans `defile-elegance.html` où `.wide` les affiche sans recadrage).
-  - Utiliser à la place des photos au ratio `3:2` ou `4:3` déjà présentes dans `images/` : `primaquatre.jpg`, `renault-bleue.jpg`, `traction.jpg`, `citroen-c4.jpg`, `jaguar-nuit.jpg`, `rosiere-groupe.jpg`, chacune avec une `<figcaption>` distincte et descriptive.
-
-### 1.2 Corriger le chargement prioritaire (LCP)
-- **Problème** : Dans `index.html`, la 1re diapositive a `loading="lazy"` alors que la 2e (cachée au chargement) ne l’a pas.
-- **Action** : Retirer `loading="lazy"` sur la 1re image du carrousel et y ajouter `fetchpriority="high"`. Ajouter `loading="lazy"` sur toutes les diapositives suivantes.
-
-### 1.3 Améliorer l’UX, les transitions et l’accessibilité du carrousel
-- **Fichiers** : `style.css`, `script.js`
-- **Actions** :
-  - Remplacer l’affichage brutal `display: none` / `display: block` sur `.slide` par une transition douce en opacité (ex. `position: relative` / `position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; pointer-events: none` et `.slide.on { position: relative; opacity: 1; pointer-events: auto }`), désactivée sous `@media (prefers-reduced-motion: reduce)`.
-  - Mettre le défilement automatique en pause au survol (`mouseenter` / `mouseleave`) et au focus clavier (`focusin` / `focusout`).
-  - Ajouter un bouton Pause / Lecture accessible dans `.carousel` (avec `aria-label` dynamique et icône/texte clair) pour permettre à l’utilisateur d’arrêter le défilement.
-  - Ajouter le support du glissement tactile (*swipe* horizontal via `touchstart` / `touchend`) pour mobile.
-  - Appeler `reset()` lors de la navigation au clavier (`ArrowLeft` / `ArrowRight`) dans `script.js`.
-  - **Mobile & cibles tactiles** : Éviter le chevauchement entre `figcaption` et `.dots` sur petits écrans (décaler `figcaption` ou placer `.dots` au-dessus / sous la légende), et agrandir la zone cliquable des `.dots button` à au moins `24×24 px` (ou `32×32 px` avec un point visuel interne via `::after` ou une bordure transparente).
+- [x] **1.1** Panoramas remplacés dans `index.html` par 6 photos de jour au bon ratio (`primaquatre.jpg`, `citroen-c4.jpg`, `renault-bleue.jpg`, `citroen-bleue.jpg`, `traction.jpg`, `rosiere-groupe.jpg`) avec dimensions `width`/`height` explicites et légendes variées.
+- [x] **1.2** `fetchpriority="high"` (sans `loading="lazy"`) sur la 1re diapositive (`class="slide on"` dès le chargement initial) et `loading="lazy"` sur les suivantes.
+- [x] **1.3** Transition en fondu CSS Grid (`opacity` / `visibility`, désactivée sous `prefers-reduced-motion`), pause au survol et au focus clavier, bouton Pause/Lecture accessible (`aria-pressed`), support du *swipe* tactile, réinitialisation du minuteur sur `ArrowLeft`/`ArrowRight`, cibles tactiles `30×30 px` / `32×32 px` et mise en page mobile sans chevauchement entre légende et points.
 
 ---
 

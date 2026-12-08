@@ -36,28 +36,43 @@
     </header>
     <main>
         <section class="carousel" aria-roledescription="carrousel" aria-label="Photos de l’amicale">
-            <figure class="slide"><img src="images/panorama-1.jpg" alt="Défilé d’élégance" loading="lazy">
-                <figcaption>Défilé au Château de Berne</figcaption>
-            </figure>
-            <figure class="slide"><img src="images/primaquatre.jpg" alt="Renault Primaquatre devant les vignes">
-                <figcaption>Sorties en vieilles voitures</figcaption>
-            </figure>
-            <figure class="slide"><img src="images/renault-bleue.jpg" alt="Renault bleue décapotable" loading="lazy">
-                <figcaption>Le patrimoine automobile en balade</figcaption>
-            </figure>
-            <figure class="slide"><img src="images/panorama-2.jpg" alt="Défilé d’élégance" loading="lazy">
-                <figcaption>Défilé au Château de Berne</figcaption>
-            </figure>
-            <figure class="slide"><img src="images/panorama-3.jpg" alt="Défilé d’élégance" loading="lazy">
-                <figcaption>Défilé au Château de Berne</figcaption>
-            </figure>
-            <figure class="slide"><img src="images/rosiere-groupe.jpg"
-                    alt="Les participants au mariage de la Rosière en costumes d’époque" loading="lazy">
-                <figcaption>Le mariage de la Rosière</figcaption>
-            </figure>
-            <button class="prev" aria-label="Photo précédente">‹</button><button class="next"
-                aria-label="Photo suivante">›</button>
-            <div class="dots"></div>
+            <div class="carousel-stage">
+                <figure class="slide on"><img src="images/primaquatre.jpg" width="1620" height="1080"
+                        alt="Alignement de voitures anciennes mené par une Renault Primaquatre devant les vignes"
+                        fetchpriority="high">
+                    <figcaption>Sorties en voitures anciennes à travers la Provence</figcaption>
+                </figure>
+                <figure class="slide"><img src="images/citroen-c4.jpg" width="1620" height="1080"
+                        alt="Citroën C4 de 1930 exposée sous le soleil provençal" loading="lazy">
+                    <figcaption>Citroën C4 de 1930 lors d’un rassemblement de l’amicale</figcaption>
+                </figure>
+                <figure class="slide"><img src="images/renault-bleue.jpg" width="1621" height="1080"
+                        alt="Renault bleue décapotable d’avant-guerre devant les vignes" loading="lazy">
+                    <figcaption>Le patrimoine automobile d’avant-guerre en balade</figcaption>
+                </figure>
+                <figure class="slide"><img src="images/citroen-bleue.jpg" width="1620" height="1080"
+                        alt="Citroën bleue des années 1920 devant les vignes" loading="lazy">
+                    <figcaption>Citroën des années 1920 au Château de Berne</figcaption>
+                </figure>
+                <figure class="slide"><img src="images/traction.jpg" width="1600" height="1038"
+                        alt="Citroën Traction Avant bordeaux stationnée dans le village" loading="lazy">
+                    <figcaption>Citroën Traction Avant au cœur de Barjols</figcaption>
+                </figure>
+                <figure class="slide"><img src="images/rosiere-groupe.jpg" width="1600" height="767"
+                        alt="Les participants au mariage de la Rosière en costumes d’époque">
+                    <figcaption>Le mariage de la Rosière, tradition barjolaise</figcaption>
+                </figure>
+                <button type="button" class="prev" aria-label="Photo précédente">‹</button>
+                <button type="button" class="next" aria-label="Photo suivante">›</button>
+            </div>
+            <div class="carousel-bar wrap">
+                <p class="carousel-caption" aria-live="polite">Sorties en voitures anciennes à travers la Provence</p>
+                <div class="carousel-controls">
+                    <button type="button" class="pause" aria-label="Mettre le diaporama en pause"
+                        aria-pressed="false">❚❚</button>
+                    <div class="dots"></div>
+                </div>
+            </div>
         </section>
         <section class="intro">
             <div class="wrap narrow">
