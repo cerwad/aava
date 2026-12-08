@@ -59,26 +59,15 @@ Les corrections de contenu/orthographe (section 2), le nouveau logo détouré (`
 
 ---
 
-## 7. SEO, Open Graph & Mentions légales
+## ~~7. SEO, Open Graph & Mentions légales~~ — ✅ Terminé
 
-### 7.1 Balises Open Graph et URL canonique
-- **Fichiers** : toutes les pages HTML
-- **Action** : Ajouter dans le `<head>` de chaque page :
-  - `<meta property="og:type" content="website">`
-  - `<meta property="og:locale" content="fr_FR">`
-  - `<meta property="og:title" content="...">`
-  - `<meta property="og:description" content="...">`
-  - `<meta property="og:image" content="https://aava.github.io/images/primaquatre.jpg">` (à ajuster selon le domaine réel)
-  - `<link rel="canonical" href="...">`
-
-### 7.2 Mentions légales & crédits photo
-- En France, le site d’une association loi 1901 doit afficher des **mentions légales** (nom de l’association, commune du siège, nom du directeur de publication / président Alain Tornato, coordonnées de l’hébergeur — ex. GitHub Pages). Créer soit une page dédiée `mentions-legales.html`, soit une section dédiée reliée depuis le footer.
-- Créditer le photographe **Pierre Vieuille** (dont la signature apparaît sur plusieurs photos de la galerie, ex. `citroen-c4.jpg`, `panorama-1.jpg`) dans les légendes ou les mentions légales.
+- [x] **7.1 Balises Open Graph et URL canonique** : Ajoutées dans le `<head>` de toutes les pages (`og:type`, `og:locale`, `og:title`, `og:description`, `og:url`, `og:image`, `rel="canonical"`). **Note** : le domaine provisoire `https://aava.github.io/` (et `images/primaquatre.webp`) devra être ajusté une fois le nom de domaine définitif choisi.
+- [x] **7.2 Mentions légales & crédits photo** : Page `mentions-legales.html` reliée depuis le pied de page de toutes les pages (association loi 1901, siège à Barjols, directeur de publication Alain Tornato, hébergement GitHub Pages, crédits photo A.A.V.A Barjols et **Pierre Vieuille**).
 
 ---
 
-## 8. Pérennité des URLs & propreté du code
+## ~~8. Pérennité des URLs & propreté du code~~ — ✅ Terminé
 
-- **Renommer `activites-2027.html` en `activites.html`** : Évite de casser les liens et le référencement à chaque changement d’année (garder « Activités 2027 » dans le `<h1>` et le `<title>`). Mettre à jour tous les liens de navigation et le lien de la carte dans `index.html` (et laisser éventuellement une redirection `<meta http-equiv="refresh">` si `activites-2027.html` est déjà partagé).
-- **Formatage HTML** : Indenter proprement `mariage-rosiere.html` et `activites-2027.html` (actuellement sur 11 lignes minifiées) pour homogénéiser la maintenance avec `index.html`, `defile-elegance.html` et `qui-sommes-nous.html`.
-- **Nettoyage CSS** (`style.css`) : Supprimer les règles inutilisées `.team` (lignes 47 et 51).
+- [x] **`activites-2027.html` renommé en `activites.html`** : Titre « Activités 2027 » conservé dans `<title>`, `<h1>` et la navigation ; tous les liens de navigation et la carte dans `index.html` mis à jour.
+- [x] **Formatage HTML** : `mariage-rosiere.html` et `activites.html` indentés proprement sur le modèle des autres pages.
+- [x] **Nettoyage CSS** (`style.css`) : Règles inutilisées `.team` supprimées.
