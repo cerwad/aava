@@ -33,23 +33,12 @@ Les corrections de contenu/orthographe (section 2), le nouveau logo détouré (`
 
 ---
 
-## 4. Enrichissement du contenu et de la mise en page
+## ~~4. Enrichissement du contenu et de la mise en page~~ — ✅ Terminé
 
-### 4.1 Vignettes sur les cartes « Nos activités » (`index.html`, `style.css`)
-- Ajouter une image d’aperçu (`aspect-ratio: 16/10; object-fit: cover; border-radius: 4px`) en haut de chacune des 3 `<article class="card">` dans `index.html` :
-  - *Défilé d’élégance* : `images/traction.jpg`
-  - *Mariage de la Rosière* : `images/rosiere-voiture.jpg`
-  - *Sorties 2027* : `images/primaquatre.jpg`
-
-### 4.2 Page « Qui sommes-nous ? » (`qui-sommes-nous.html`, `style.css`)
-- Encapsuler `<img src="images/peugeot-404.jpg" ...>` dans un `<figure>` avec une `<figcaption>` et une marge supérieure suffisante (`margin-top: 2rem`) pour le séparer de la liste `.stats`.
-- Ajouter une section **« Nous rejoindre »** expliquant comment adhérer à l’amicale (esprit d’entraide, véhicules éligibles, prise de contact via `index.html#contact`).
-
-### 4.3 Espacement dans `mariage-rosiere.html`
-- Ajouter un espacement vertical (`padding-top: 1.5rem` ou classe `.intro`) sur le bloc `<div class="wrap narrow"><p>Cette tradition est maintenue avec des voitures anciennes et des costumes d’époque.</p></div>` situé entre `.pagehead` et `.gallery`.
-
-### 4.4 Développer et lier la F.F.V.E
-- Développer le sigle **F.F.V.E** (*Fédération Française des Véhicules d’Époque*) au moins dans `qui-sommes-nous.html` et/ou dans le pied de page, avec `<abbr title="Fédération Française des Véhicules d’Époque">F.F.V.E</abbr>` et un lien externe vers `https://www.ffve.org` (`target="_blank" rel="noopener"`).
+- [x] **4.1** Cartes « Nos activités » transformées en vignettes entièrement cliquables avec bandeaux de couleur distincts (rouge carmin, orange ambré, bleu azur), aperçus 16/10 (`images/traction.jpg`, `images/rosiere-voiture.jpg`, `images/primaquatre.jpg`) et effet au survol/focus dans `index.html` et `style.css`.
+- [x] **4.2** Photo `images/peugeot-404.jpg` encapsulée dans un `<figure class="photo">` avec `<figcaption>` et `margin-top: 2rem`, et section **« Nous rejoindre »** ajoutée dans `qui-sommes-nous.html` avec lien vers `index.html#contact`.
+- [x] **4.3** Espacement vertical (`.intro`, `padding-top: 1.5rem`) ajouté sur le texte d’introduction entre `.pagehead` et `.gallery` dans `mariage-rosiere.html`.
+- [x] **4.4** Sigle **F.F.V.E** développé (*Fédération Française des Véhicules d’Époque*) dans `qui-sommes-nous.html` et `mentions-legales.html`, et balisé avec `<abbr>` + lien externe vers `https://www.ffve.org` (`target="_blank" rel="noopener"`) dans le pied de page de toutes les pages.
 
 ---
 
