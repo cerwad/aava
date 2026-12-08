@@ -2,6 +2,166 @@ document.querySelectorAll('[data-since]').forEach(function (el) {
     el.textContent = new Date().getFullYear() - Number(el.dataset.since);
 });
 
+var openLightbox = (function () {
+    var dialog = null;
+    var imgEl = null;
+    var captionEl = null;
+    var prevBtn = null;
+    var nextBtn = null;
+    var closeBtn = null;
+    var items = [];
+    var current = 0;
+    var triggerEl = null;
+    var onCloseCb = null;
+
+    function ensureDialog() {
+        if (dialog) return;
+
+        dialog = document.createElement('dialog');
+        dialog.className = 'lightbox';
+        dialog.setAttribute('aria-label', 'Visionneuse photo');
+        dialog.innerHTML =
+            '<button type="button" class="lightbox-close" aria-label="Fermer la visionneuse">✕</button>' +
+            '<button type="button" class="lightbox-prev" aria-label="Photo précédente">‹</button>' +
+            '<button type="button" class="lightbox-next" aria-label="Photo suivante">›</button>' +
+            '<div class="lightbox-body">' +
+            '<figure class="lightbox-figure">' +
+            '<img class="lightbox-img" alt="">' +
+            '<figcaption class="lightbox-caption"></figcaption>' +
+            '</figure>' +
+            '</div>';
+
+        imgEl = dialog.querySelector('.lightbox-img');
+        captionEl = dialog.querySelector('.lightbox-caption');
+        prevBtn = dialog.querySelector('.lightbox-prev');
+        nextBtn = dialog.querySelector('.lightbox-next');
+        closeBtn = dialog.querySelector('.lightbox-close');
+
+        closeBtn.addEventListener('click', function () {
+            dialog.close();
+        });
+
+        prevBtn.addEventListener('click', function () {
+            show(current - 1);
+        });
+
+        nextBtn.addEventListener('click', function () {
+            show(current + 1);
+        });
+
+        dialog.addEventListener('click', function (e) {
+            if (e.target === dialog) {
+                dialog.close();
+            }
+        });
+
+        dialog.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft' && items.length > 1) {
+                e.preventDefault();
+                show(current - 1);
+            } else if (e.key === 'ArrowRight' && items.length > 1) {
+                e.preventDefault();
+                show(current + 1);
+            }
+        });
+
+        var touchX = 0;
+        var touchY = 0;
+        dialog.addEventListener('touchstart', function (e) {
+            touchX = e.changedTouches[0].clientX;
+            touchY = e.changedTouches[0].clientY;
+        }, { passive: true });
+
+        dialog.addEventListener('touchend', function (e) {
+            if (items.length <= 1) return;
+            var dx = e.changedTouches[0].clientX - touchX;
+            var dy = e.changedTouches[0].clientY - touchY;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                show(dx < 0 ? current + 1 : current - 1);
+            }
+        }, { passive: true });
+
+        dialog.addEventListener('close', function () {
+            var cb = onCloseCb;
+            var target = triggerEl;
+            onCloseCb = null;
+            triggerEl = null;
+            if (cb) {
+                target = cb(current) || target;
+            }
+            if (target && typeof target.focus === 'function') {
+                try {
+                    target.focus({ preventScroll: true });
+                } catch (err) {
+                    target.focus();
+                }
+            }
+        });
+
+        document.body.appendChild(dialog);
+    }
+
+    function show(idx) {
+        if (!items.length) return;
+        current = ((idx % items.length) + items.length) % items.length;
+        var item = items[current];
+        imgEl.src = item.src;
+        imgEl.alt = item.alt || '';
+        captionEl.textContent = item.caption || '';
+        var single = items.length <= 1;
+        prevBtn.hidden = single;
+        nextBtn.hidden = single;
+    }
+
+    return function (list, startIndex, trigger, onClose) {
+        if (!list || !list.length) return;
+        ensureDialog();
+        items = list;
+        triggerEl = trigger || null;
+        onCloseCb = onClose || null;
+        show(startIndex || 0);
+        if (!dialog.open) {
+            dialog.showModal();
+        }
+        closeBtn.focus();
+    };
+})();
+
+document.querySelectorAll('.gallery').forEach(function (gallery) {
+    var figures = Array.prototype.slice.call(gallery.querySelectorAll('figure'));
+    var items = [];
+    var targets = [];
+
+    figures.forEach(function (fig) {
+        var img = fig.querySelector('img');
+        if (!img) return;
+        var fc = fig.querySelector('figcaption');
+        var caption = fc ? fc.textContent.trim() : '';
+        items.push({
+            src: img.getAttribute('src') || img.src,
+            alt: img.alt || '',
+            caption: caption
+        });
+        targets.push(img);
+    });
+
+    targets.forEach(function (img, idx) {
+        var label = items[idx].caption || items[idx].alt || 'photo';
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Agrandir : ' + label);
+        img.addEventListener('click', function () {
+            openLightbox(items, idx, img);
+        });
+        img.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openLightbox(items, idx, img);
+            }
+        });
+    });
+});
+
 (function () {
     var c = document.querySelector('.carousel');
     if (!c) return;
@@ -31,7 +191,28 @@ document.querySelectorAll('[data-since]').forEach(function (el) {
     var userPaused = reduced;
     var hoverPaused = false;
     var focusPaused = false;
+    var lightboxOpen = false;
     var lastD = slides.map(function () { return 0; });
+    var carouselItems = slides.map(function (s, k) {
+        return {
+            src: imgs[k].getAttribute('src') || imgs[k].src,
+            alt: imgs[k].alt || '',
+            caption: captions[k]
+        };
+    });
+
+    function openSlideLightbox() {
+        lightboxOpen = true;
+        stop();
+        openLightbox(carouselItems, index, imgs[index], function (closedIdx) {
+            lightboxOpen = false;
+            if (closedIdx !== index) {
+                go(closedIdx, false);
+            }
+            start();
+            return imgs[index];
+        });
+    }
 
     slides.forEach(function (slide, n) {
         var btn = document.createElement('button');
@@ -47,6 +228,15 @@ document.querySelectorAll('[data-since]').forEach(function (el) {
             if (n !== index) {
                 go(n, true);
                 reset();
+            } else {
+                openSlideLightbox();
+            }
+        });
+
+        imgs[n].addEventListener('keydown', function (e) {
+            if ((e.key === 'Enter' || e.key === ' ') && n === index) {
+                e.preventDefault();
+                openSlideLightbox();
             }
         });
     });
@@ -116,6 +306,14 @@ document.querySelectorAll('[data-since]').forEach(function (el) {
             slide.classList.toggle('on', d === 0);
             slide.classList.toggle('peek', Math.abs(d) === 1);
             slide.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+            imgs[k].setAttribute('tabindex', d === 0 ? '0' : '-1');
+            if (d === 0) {
+                imgs[k].setAttribute('role', 'button');
+                imgs[k].setAttribute('aria-label', 'Agrandir : ' + (captions[k] || imgs[k].alt || 'photo'));
+            } else {
+                imgs[k].removeAttribute('role');
+                imgs[k].removeAttribute('aria-label');
+            }
             slide.style.transform = 'translate(calc(-50% + ' + Math.round(tx) + 'px), -50%) scale(' + sc + ')';
 
             if (Math.abs(d) <= 1) {
@@ -158,7 +356,7 @@ document.querySelectorAll('[data-since]').forEach(function (el) {
 
     function start() {
         stop();
-        if (!userPaused && !hoverPaused && !focusPaused) {
+        if (!userPaused && !hoverPaused && !focusPaused && !lightboxOpen) {
             timer = setInterval(function () {
                 go(index + 1, true);
             }, 6000);

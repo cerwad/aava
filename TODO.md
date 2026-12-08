@@ -13,18 +13,16 @@ Les corrections de contenu/orthographe (section 2), le nouveau logo détouré (`
 
 ---
 
-## 2. Visionneuse photo (Lightbox) dans les galeries (`defile-elegance.html`, `mariage-rosiere.html`, `style.css`, `script.js`)
+## ~~2. Visionneuse photo (Lightbox) dans les galeries (`defile-elegance.html`, `mariage-rosiere.html`, `index.html`, `style.css`, `script.js`)~~ — ✅ Terminé
 
-- **Contexte** : Les galeries contiennent des photos détaillées et de grands panoramas (`panorama-1.jpg`, `panorama-2.jpg`, `panorama-3.jpg`, `rosiere-groupe.jpg`) qu’on ne peut pas agrandir actuellement. De plus, `defile-elegance.html` et `mariage-rosiere.html` ne chargent pas encore `script.js`.
-- **Actions** :
-  - Inclure `<script src="script.js"></script>` avant `</body>` dans `defile-elegance.html` et `mariage-rosiere.html`.
-  - Implémenter une lightbox légère en JavaScript vanilla (de préférence avec un élément `<dialog>` natif pour le piégeage de focus et la fermeture via `Échap`).
-  - Permettre d’ouvrir n’importe quelle image de `.gallery` en plein écran avec :
-    - L’image agrandie (`object-fit: contain`),
-    - Sa `<figcaption>` affichée dessous,
-    - Les boutons **Précédent**, **Suivant** et **Fermer** (+ navigation clavier `ArrowLeft`, `ArrowRight`, `Escape`),
-    - La fermeture au clic sur l’arrière-plan et la restauration du focus sur la vignette d’origine à la fermeture.
-  - Ajouter un indicateur visuel discret au survol (`cursor: zoom-in`).
+- [x] Inclure `<script src="script.js"></script>` avant `</body>` dans `defile-elegance.html` et `mariage-rosiere.html`.
+- [x] Implémenter une lightbox légère en JavaScript vanilla avec un élément `<dialog>` natif pour le piégeage de focus et la fermeture via `Échap`.
+- [x] Permettre d’ouvrir n’importe quelle image de `.gallery` (ainsi que la diapositive active du `.carousel` sur `index.html`) en plein écran avec :
+  - L’image agrandie (`object-fit: contain`),
+  - Sa `<figcaption>` affichée dessous,
+  - Les boutons **Précédent**, **Suivant** et **Fermer** (+ navigation clavier `ArrowLeft`, `ArrowRight`, `Escape` et *swipe* tactile),
+  - La fermeture au clic sur l’arrière-plan et la restauration du focus sur la vignette d’origine à la fermeture.
+- [x] Ajouter un indicateur visuel discret au survol (`cursor: zoom-in`).
 
 ---
 
