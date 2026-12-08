@@ -51,13 +51,11 @@ Les corrections de contenu/orthographe (section 2), le nouveau logo détouré (`
 
 ---
 
-## 6. Performance et optimisation des images (`images/`, HTML)
+## ~~6. Performance et optimisation des images (`images/`, HTML)~~ — ✅ Terminé
 
-- **Poids actuel** : Le dossier `images/` pèse ~6,4 Mo (plusieurs JPEG entre 350 Ko et 560 Ko).
-- **Actions** :
-  - Compresser et/ou convertir les photos en **WebP** (qualité ~80–82, largeur max `1600 px` pour les photos standards et `1800 px` pour les panoramas) — en conservant si besoin un fallback ou en passant directement en `.webp` (supporté par tous les navigateurs modernes).
-  - Ajouter les attributs explicites `width` et `height` sur **toutes** les balises `<img>` du site (carrousel, cartes, galeries, Peugeot 404) pour éliminer les décalages de mise en page (*Cumulative Layout Shift / CLS*).
-  - **Fichiers image inutilisés** : `images/primaquatre-nuit.jpg` et `images/primaquatre-equipage.jpg` ont été renommés mais ne sont liés nulle part pour l’instant. Confirmer avec le propriétaire s’il faut les intégrer dans `defile-elegance.html` ou les supprimer du dépôt.
+- [x] Toutes les photos converties en **WebP** (qualité 81, largeur max `1600 px` pour les photos standards et `1800 px` pour les panoramas) et anciens `.jpg` supprimés (dossier `images/` réduit de ~6,5 Mo à ~4,7 Mo malgré l’ajout de deux nouvelles photos).
+- [x] Attributs explicites `width` et `height` ajoutés sur **toutes** les balises `<img>` du site (`index.html`, `defile-elegance.html`, `mariage-rosiere.html`, `qui-sommes-nous.html`) pour éliminer les décalages de mise en page (*CLS*).
+- [x] **Photos manquantes intégrées** : `images/primaquatre-nuit.webp` et `images/primaquatre-equipage.webp` ajoutées dans `defile-elegance.html` avec légendes et attributs `alt` descriptifs.
 
 ---
 
