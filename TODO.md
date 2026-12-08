@@ -26,17 +26,10 @@ Les corrections de contenu/orthographe (section 2), le nouveau logo détouré (`
 
 ---
 
-## 3. Navigation globale, pied de page et en-tête mobile
+## ~~3. Navigation globale, pied de page et en-tête mobile~~ — ✅ Terminé
 
-### 3.1 Lien « Contact » dans la navigation et pied de page enrichi
-- **Fichiers** : `index.html`, `defile-elegance.html`, `mariage-rosiere.html`, `qui-sommes-nous.html`, `activites-2027.html` (ou `activites.html`), `style.css`
-- **Actions** :
-  - Ajouter `<li><a href="index.html#contact">Contact</a></li>` (ou `#contact` sur `index.html`) dans `<nav aria-label="Navigation principale">` sur les 5 pages pour que les coordonnées soient accessibles depuis n’importe quelle page.
-  - Enrichir le `<footer>` sur toutes les pages pour y inclure les coordonnées cliquables (`aava.barjols@gmail.com`, `04 94 77 21 62`, `06 99 76 53 57`) et un lien vers les mentions légales.
-
-### 3.2 En-tête mobile moins encombrant (`style.css`)
-- **Problème** : `<header class="site">` est en `position: sticky; top: 0` avec `flex-wrap: wrap`. Sur petit écran (`< 640px`), le logo + les liens passés sur plusieurs lignes occupent une grande partie de la hauteur visible pendant le défilement.
-- **Action** : Sous `@media (max-width: 640px)`, soit repasser `header.site` en `position: static`, soit ajouter un menu repliable (« Menu ») accessible avec `aria-expanded`.
+- [x] **3.1** Lien « Contact » (`#contact` sur `index.html`, `index.html#contact` sur les autres pages) ajouté dans `<nav aria-label="Navigation principale">` et `<footer>` enrichi avec les coordonnées cliquables (`aava.barjols@gmail.com`, `04 94 77 21 62`, `06 99 76 53 57`) et un lien vers `mentions-legales.html` (page créée).
+- [x] **3.2** Menu mobile repliable accessible (`.nav-toggle` avec `aria-expanded` / `aria-controls` sous `@media (max-width: 640px)`, fermeture au clic sur un lien ou via `Échap`, et repli en `position: static` sans JS).
 
 ---
 

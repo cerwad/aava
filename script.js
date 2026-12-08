@@ -1,3 +1,40 @@
+document.documentElement.classList.add('js');
+
+(function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('nav-menu');
+    if (!toggle || !nav) return;
+
+    function setOpen(open) {
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    }
+
+    toggle.addEventListener('click', function () {
+        setOpen(!nav.classList.contains('is-open'));
+    });
+
+    nav.addEventListener('click', function (e) {
+        if (e.target.closest('a')) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 640 && nav.classList.contains('is-open')) {
+            setOpen(false);
+        }
+    });
+})();
+
 document.querySelectorAll('[data-since]').forEach(function (el) {
     el.textContent = new Date().getFullYear() - Number(el.dataset.since);
 });

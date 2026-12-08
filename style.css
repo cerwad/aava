@@ -17,6 +17,10 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .brand-title{font-family:var(--serif);font-weight:700;font-size:1.45rem;letter-spacing:.06em}
 .brand-sub{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.13em;color:var(--rose);margin-top:.15rem}
 @media (prefers-color-scheme:dark){.brand img{filter:drop-shadow(0 0 1px rgba(242,236,225,.4))}}
+.nav-toggle{display:none;align-items:center;gap:.45rem;padding:.4rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:600 .95rem/1.2 var(--sans);cursor:pointer}
+.nav-toggle:hover{border-color:var(--rose)}
+.nav-toggle-icon{display:inline-flex;flex-direction:column;gap:3px;width:16px}
+.nav-toggle-icon span{display:block;height:2px;background:currentColor;border-radius:1px}
 nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;margin:0;padding:0}
 nav a{text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
 nav a:hover,nav a[aria-current]{border-color:var(--rose)}
@@ -79,7 +83,13 @@ dialog.lightbox::backdrop{background:rgba(15,17,22,.88);backdrop-filter:blur(3px
 .lightbox-prev:hover,.lightbox-next:hover{transform:translateY(-50%) scale(1.06)}
 .lightbox-close:focus-visible,.lightbox-prev:focus-visible,.lightbox-next:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 footer{background:var(--ink);color:var(--paper);padding:2rem 0;font-size:.95rem}
-@media (prefers-color-scheme:dark){footer{background:#0f1116;color:#f2ece1}}
+footer p{margin:0}
+.footer-inner{display:flex;flex-direction:column;gap:.5rem}
+.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem}
+.footer-links a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(252,250,246,.45)}
+.footer-links a:hover{text-decoration-color:var(--yellow)}
+@media (prefers-color-scheme:dark){footer{background:#0f1116;color:#f2ece1}.footer-links a{text-decoration-color:rgba(242,236,225,.45)}}
+@media(max-width:640px){html:not(.js) header.site{position:static}html.js .nav-toggle{display:inline-flex}html.js header.site nav{display:none;width:100%;padding:.35rem 0 .25rem;border-top:1px solid var(--line)}html.js header.site nav.is-open{display:block}html.js header.site nav ul{flex-direction:column;gap:.15rem}html.js header.site nav a{display:block;padding:.45rem 0 .45rem .65rem;border-bottom:0;border-left:3px solid transparent}html.js header.site nav a:hover,html.js header.site nav a[aria-current]{border-left-color:var(--rose)}}
 @media(max-width:680px){.carousel{padding:.85rem 0 .65rem}.carousel-bar{flex-direction:column;text-align:center;gap:.3rem;padding-top:.65rem}.carousel-caption{font-size:.98rem;min-height:1.6em}.carousel .prev,.carousel .next{width:38px;height:38px;font-size:1.3rem}.prev{left:.45rem}.next{right:.45rem}.lightbox-prev,.lightbox-next{width:38px;height:38px;font-size:1.3rem}.lightbox-prev{left:.45rem}.lightbox-next{right:.45rem}.lightbox-close{top:.6rem;right:.6rem;width:40px;height:40px}}
 @media(max-width:600px){.agenda li{grid-template-columns:1fr;gap:.3rem}.team{columns:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide,.dots button::before{transition:none}}
